@@ -3,4 +3,5 @@ numpy==2.5.5
 psycopg[binary]==3.3.10
 python-dotenv==1.2.4
 ollama==0.6.5
-
+streamlit==1.68.0
+plotly==7.2.0

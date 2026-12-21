@@ -1,6 +1,6 @@
-# Python virtual environments
+# Virtual environments
 .venv/
-.venv-1/
+.venv-*/
 venv/
 
 # Environment variables and credentials
@@ -8,20 +8,19 @@ venv/
 .env.*
 !.env.example
 
+# Streamlit credentials
+.streamlit/secrets.toml
+
 # Python cache
 __pycache__/
 *.pyc
 *.pyo
-
-# Testing cache
 .pytest_cache/
 
-# IDE settings
+# IDE configuration
 .vscode/
 
-# Logs
+# Logs and system files
 *.log
-
-# Operating system files
 .DS_Store
 Thumbs.db

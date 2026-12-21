@@ -140,12 +140,61 @@ def run_agent(question):
 
         print(f"\nAgent iteration: {iteration + 1}")
 
+        inference_start = time.perf_counter()
+
         response = client.chat(
             model=MODEL,
             messages=messages,
             tools=TOOLS,
             think=False
         )
+
+        inference_elapsed = time.perf_counter() - inference_start
+
+        print("\n--- LLM Performance Metrics ---")
+
+        print(
+            f"Inference time: {inference_elapsed:.2f} seconds"
+        )
+
+        print(
+            f"Prompt tokens: {response.prompt_eval_count}"
+        )
+
+        print(
+            f"Generated tokens: {response.eval_count}"
+        )
+
+        if response.load_duration is not None:
+            print(
+                f"Model loading time: "
+                f"{response.load_duration / 1e9:.2f} seconds"
+            )
+
+        if response.prompt_eval_duration is not None:
+            print(
+                f"Prompt processing time: "
+                f"{response.prompt_eval_duration / 1e9:.2f} seconds"
+            )
+
+        if response.eval_duration is not None:
+            print(
+                f"Token generation time: "
+                f"{response.eval_duration / 1e9:.2f} seconds"
+            )
+
+        if response.eval_count and response.eval_duration:
+            tokens_per_second = (
+                response.eval_count
+                / (response.eval_duration / 1e9)
+            )
+
+            print(
+                f"Generation speed: "
+                f"{tokens_per_second:.2f} tokens/sec"
+            )
+
+        print("--------------------------------")
 
         messages.append(response.message)
 
@@ -185,8 +234,8 @@ def run_agent(question):
                 )
 
             tool_name = tool_call.function.name
-            arguments = tool_call.function.arguments\
-            
+            arguments = tool_call.function.arguments
+
             print(f"Tool arguments received: {arguments!r}")
             print(f"Tool selected: {tool_name}")
 
