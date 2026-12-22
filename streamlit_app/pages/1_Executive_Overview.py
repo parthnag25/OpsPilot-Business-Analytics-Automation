@@ -152,7 +152,7 @@ fig.add_vline(
     line_dash="dash",
     line_color="#F59E0B",
     annotation_text=f"Company: {benchmark:.2f}%",
-    annotation_position="top right"
+    annotation_position="top left"
 )
 
 fig.update_traces(
